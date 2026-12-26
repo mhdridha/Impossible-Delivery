@@ -14,6 +14,7 @@ Channel YouTube Shorts animasi, bahasa Inggris. Abang ojol nganterin pesanan ke 
 | `catatan/` | Status, aturan channel, koreksi dari bos, resep teknis, suara dan musik, naskah episode 1 |
 | `skill/` | Skill "impossible-deliveries" |
 | `aturan-ricks/` | Buku aturan Ricks Clips Style Kit (lisensi MIT, buatan @caesarscales) |
+| `episode-1/` | Video final, thumbnail, judul, dan deskripsi |
 | `film/`, `open/`, file `.js` | Kode semua adegan dan tokoh |
 | `mesin/` | Perintah render di Biji |
 | `alat/` | Pengecek gambar, gerak, dan suara |
@@ -23,6 +24,6 @@ Channel YouTube Shorts animasi, bahasa Inggris. Abang ojol nganterin pesanan ke 
 
 - Lagu dan file efek dari Epidemic. Yang disimpan cuma judul dan nomornya, tinggal diambil lagi lewat konektor Epidemic.
 - Kunci, kata sandi, dan alamat server. Jangan pernah dimasukin.
-- Gambar hasil render dan video. Kegedean.
+- Video tes, versi kasar, dan gambar hasil render. Yang masuk cuma video final tiap episode.
 
 Repo ini harus tetap **private**.

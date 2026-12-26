@@ -25,6 +25,9 @@ Baca berurutan: file ini, `catatan/1-status.md`, `catatan/2-aturan-channel.md`, 
 - Kalau ada yang lambat atau rusak, cari sebabnya dan kasih tahu sebelum ganti cara.
 - Bilang duluan apa yang masih lemah di versi yang dikirim.
 
+## Isi repo
+- Tiap episode punya folder `episode-N/`: video final, thumbnail, `upload.md`. Hasil tes dan versi kasar jangan dimasukin.
+
 ## Hemat kuota
 - Satu episode, satu obrolan. Akhir episode: perbarui `catatan/1-status.md`, `catatan/log.md`, dan `catatan/3-koreksi-bos.md`, lalu simpan ke repo.
 - Render ulang cuma bagian yang berubah.
