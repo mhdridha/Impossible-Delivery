@@ -1,0 +1,24 @@
+# Koreksi dari bos
+
+Semua ini pernah kejadian. Jangan diulang.
+
+| Yang salah | Yang benar |
+|---|---|
+| Nentuin tema dulu baru riset | Riset niche dulu, baru tema |
+| Cerita asing (berang-berang pakai parasut) | Pakai hal yang orang udah kenal, kayak kotak pizza |
+| Abang diam, motor gak jalan | Motor beneran jalan, badan ikut gerak |
+| Gerakan kaku, cuma getar | Gerak pakai berat badan: ancang-ancang, lepas, mendarat |
+| Lompat dari atas kapal | Datang dari jalan, parkir, baru lompat. Harus masuk akal |
+| Warna pucat | Cahaya terang dan berwarna |
+| Aksi ngebor tanpa megang bor | Tangan megang bor |
+| Diam-diam ganti cara karena server lambat | Cari sebab lambatnya, kasih tahu, baru putusin |
+| Ngirim potongan 12 detik | Kirim video utuh |
+| Brankas nyangkut di air dan gemetar | Cek tiap adegan utuh. Sisa adegan lama harus disembunyiin |
+| Kamera diam di detik 20–33 | Pecah jadi beberapa sudut dengan perpindahan beda |
+| Dua suara narator beda di satu video | Rekam semua kalimat dalam satu rekaman |
+| Musik gak kedengeran di HP | Ukur volume musik seperti speaker HP, bukan speaker besar |
+| Ngasih link | Kasih urutan menu |
+| Jawaban kepanjangan dan teknis | Pendek dan polos |
+
+## Yang dia suka
+- Pembuka dengan aksi aneh, kamera masuk ke mata, tampilan matahari rendah, suara Lucan, lagu Pitfall.

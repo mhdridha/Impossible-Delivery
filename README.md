@@ -1,2 +1,28 @@
-# Impossible-Delivery
-Claude project and skill
+# Impossible Deliveries
+
+Channel YouTube Shorts animasi, bahasa Inggris. Abang ojol nganterin pesanan ke tempat yang mustahil, terus kita lihat apa kata sains.
+
+**Buat obrolan baru, cukup ketik:**
+
+> Lanjut Impossible Deliveries episode 2. Baca dulu repo Impossible-Delivery, mulai dari CLAUDE.md.
+
+## Isi folder
+
+| Folder | Isinya |
+|---|---|
+| `CLAUDE.md` | Aturan kerja. Claude baca ini duluan |
+| `catatan/` | Status, aturan channel, koreksi dari bos, resep teknis, suara dan musik, naskah episode 1 |
+| `skill/` | Skill "impossible-deliveries" |
+| `aturan-ricks/` | Buku aturan Ricks Clips Style Kit (lisensi MIT, buatan @caesarscales) |
+| `film/`, `open/`, file `.js` | Kode semua adegan dan tokoh |
+| `mesin/` | Perintah render di Biji |
+| `alat/` | Pengecek gambar, gerak, dan suara |
+| `musik/` | Daftar efek Epidemic, pemasang musik, campuran suara akhir episode 1 |
+
+## Yang sengaja gak ada di sini
+
+- Lagu dan file efek dari Epidemic. Yang disimpan cuma judul dan nomornya, tinggal diambil lagi lewat konektor Epidemic.
+- Kunci, kata sandi, dan alamat server. Jangan pernah dimasukin.
+- Gambar hasil render dan video. Kegedean.
+
+Repo ini harus tetap **private**.

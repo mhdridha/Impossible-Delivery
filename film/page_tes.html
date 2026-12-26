@@ -1,0 +1,12 @@
+<!doctype html><style>@font-face{font-family:Cap;src:url(../cap.ttf)}body{margin:0;background:#000}canvas{display:block}</style><script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+globalThis.BROW=-1;import * as E from '../engine.js';const q=new URLSearchParams(location.search),{default:film,SEG}=await import('./'+(q.get('f')||'hook')+'.js'),N=+(q.get('n')||3),k=+(q.get('s')||.34);
+document.fonts.load('40px Cap').then(async()=>{E.size(k);window.sh=await film();window.SEG=SEG;window.ok=1}).catch(e=>{window.err=e.stack});const c2=document.createElement('canvas');c2.width=1080;c2.height=1920;const x2=c2.getContext('2d');
+window.shot=(n,t)=>{globalThis.FT=t;const o=window.sh[n],nx=window.sh[o.next||'y'];if(!o.portal){E.frame(t,N,o);return E.cv.toDataURL('image/jpeg',.94)}
+ E.frame(t,N,o);const u=o.pupil,cam=o.cam;if(u&&u.on&&!nx)console.log('tempel: adegan berikut belum dimuat '+o.next);if(u&&u.on&&nx){cam.updateMatrixWorld();const v=u.p.clone().project(cam),d=u.p.clone().applyMatrix4(cam.matrixWorldInverse),r=u.r/-d.z*960/Math.tan(cam.fov*Math.PI/360),X=(v.x*.5+.5)*1080,Y=(.5-v.y*.5)*1920,z=2.10*r/1080,s=Math.min(1,z),k=s;window.info={X,Y,r,s};
+  const keep=document.createElement('canvas');keep.width=1080;keep.height=1920;keep.getContext('2d').drawImage(E.cv,0,0);E.frame(t,N,nx);
+  x2.globalCompositeOperation='source-over';x2.clearRect(0,0,1080,1920);const m0=Math.min(1,Math.max(0,(z-.25)/.7)),m=m0*m0*(3-2*m0),ox=X*(1-m)+540*m,oy=Y*(1-m)+960*m;x2.fillStyle='#0d3a47';x2.fillRect(0,0,1080,1920);x2.drawImage(E.cv,ox-540*k,oy-960*k,1080*k,1920*k);
+  x2.globalCompositeOperation='destination-in';const g=x2.createRadialGradient(X,Y,r*.70,X,Y,r*.99);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.72,'rgba(0,0,0,.92)');g.addColorStop(1,'rgba(0,0,0,0)');x2.fillStyle=g;x2.fillRect(0,0,1080,1920);
+  const G=E.g2;G.setTransform(1,0,0,1,0,0);G.globalCompositeOperation='source-over';G.drawImage(keep,0,0);G.globalAlpha=Math.min(1,(r-6)/18);if(r>6)G.drawImage(c2,0,0);G.globalAlpha=1}
+ return E.cv.toDataURL('image/jpeg',.94)};
+</script>
