@@ -44,3 +44,8 @@ Kelompok adegan (SETS): a–f = `hook`; x, y = `mata,x,y,sun`; B, m1, m2, Q, C, 
 - Unduh dari Biji sekitar 0,6 MB per detik. Kecilin gambarnya dulu, atau gabung videonya di Biji.
 - Kamera di atas 3,1 meter dekat dermaga ketabrak bendera.
 - Helm putih dekat kamera bikin silau.
+
+## Pelajaran dari render final episode 1
+- Waktu nyata: 1.849 gambar, 1 jam 55 menit di Biji (18:29 sampai 20:24).
+- Gabungan mentahnya 458 MB. Kompres dua putaran ke 11,5 Mbps jadi 86 MB, pas buat HP dan GitHub (batas 100 MB per file). Setelan dua putaran harus sama persis, jangan nambah `-g` cuma di putaran kedua.
+- Alur: `mesin/final.sh` di Biji, kompres di Biji, unduh, lalu pasang suara dengan `-c:v copy` dan `loudnorm=I=-14:TP=-2:LRA=11`.
