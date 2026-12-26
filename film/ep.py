@@ -20,8 +20,18 @@ for i in range(1,7):M[f'SWSH_Swoosh_OS_0{i}']=sw
 for i in(1,2,3):M[f'WHSH_WhooshSmall_OS_0{i}']=ws;M[f'WHSH_WhooshMedium_OS_0{i}']=wf
 SILENT={'MUSCStngr_LossMallet_OS_01','MUSCStngr_BanjoHumorous_OS_01','MUSCStngr_BanjoHumorous_OS_02'}   # little tunes: they would fight the song
 hp=butter(2,250,'high',fs=SR,output='sos')
-def file(i):
-    q=glob.glob(HQ+f'{i}_*');return q[0] if q else DIR+f'p{i}.mp3'
+def file(i):return DIR+f'p{i}.mp3'      # the choice is made on the preview, so it never changes ...
+_Q={}
+def asli(i):                            # ... the sound itself comes from the licensed original, shifted to the same start and level
+    if i not in _Q:
+        q=glob.glob(HQ+f'{i}_*');a=snd(i)
+        if not q:_Q[i]=None             # never audible under voice and music: left out
+        else:
+            y=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',q[0],'-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout,'f4').astype(float)
+            n=min(len(a),len(y),8*SR);F=1<<(2*n-1).bit_length();c=np.fft.irfft(np.fft.rfft(y[:n],F)*np.conj(np.fft.rfft(a[:n],F)),F);k=int(c.argmax());k=k-F if k>F//2 else k
+            y=y[k:] if k>=0 else np.concatenate([np.zeros(-k),y]);y=np.pad(y,(0,max(0,len(a)-len(y))))[:len(a)];m=n-abs(k)-10;r=float(np.corrcoef(a[:m],y[:m])[0,1]);_Q[i]=y;COCOK[i]=(round(r,3),k)
+    return _Q[i]
+COCOK={}
 _F={};_E={};USED={}
 def snd(i):
     if i not in _F:_F[i]=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',file(i),'-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout,'f4').astype(float)
@@ -49,14 +59,16 @@ def get(n,p,old,loop=0):
     """old: the sound the film used here, already cut and pitched. Returns its replacement, ready to be placed at the same start."""
     if n in SILENT:return np.zeros(480)
     kind=M[n];old=old/(np.abs(old).max()+1e-9);tp,du,ce,at=feat(old);LO=loud(old)
-    if n.startswith('AMBSea') or n.startswith('WATRLap'):x=snd(141);L=max(len(old),int(6*SR));x=x[int(20*SR):int(20*SR)+L].copy();USED[141]=1;return x*LO/loud(x)
-    if n.startswith('WATRBubl') and len(old)>2.2*SR or loop:x=snd(9).copy();USED[9]=1;x=x[int(.5*SR):int(.5*SR)+max(len(old),int(8*SR))];return x*LO/loud(x)
+    if n.startswith('AMBSea') or n.startswith('WATRLap'):x=asli(141);L=max(len(old),int(6*SR));x=x[int(20*SR):int(20*SR)+L].copy();USED[141]=1;return x*LO/loud(x)
+    if n.startswith('WATRBubl') and len(old)>2.2*SR or loop:x=asli(9).copy();USED[9]=1;x=x[int(.5*SR):int(.5*SR)+max(len(old),int(8*SR))];return x*LO/loud(x)
     C=[]
     for i in kind:
         for ev in events(i):
             d,c,a=ev[3],ev[4],ev[5];C.append((abs(np.log(max(.05,min(d,3))/max(.05,min(du,3))))+.7*abs(np.log(c/max(80,ce)))+2.0*abs(min(a,.6)-min(at,.6))+(1.2 if last.get(n,[None])[-1]==(i,ev[0]) else .5 if (i,ev[0]) in last.get(n,[]) else 0),i,ev))
-    _,i,ev=min(C,key=lambda q:q[0]);last[n]=(last.get(n,[])+[(i,ev[0])])[-3:];USED[i]=USED.get(i,0)+1
-    q=float(np.clip(p**.45,.72,1.3));x=snd(i)[ev[0]:min(len(snd(i)),max(ev[1],ev[0]+int(.05*SR)))]
+    _,i,ev=min(C,key=lambda q:q[0]);last[n]=(last.get(n,[])+[(i,ev[0])])[-3:];USED[i]=USED.get(i,0)+(asli(i) is not None)
+    q=float(np.clip(p**.45,.72,1.3));x=asli(i)
+    if x is None:return np.zeros(max(480,len(old)))
+    x=x[ev[0]:min(len(x),max(ev[1],ev[0]+int(.05*SR)))]
     if abs(q-1)>.02:x=np.interp(np.arange(0,len(x)-1,q),np.arange(len(x)),x)
     pk=int(env(x).argmax()*480);s=pk-int(tp*SR);x=x[s:] if s>=0 else np.concatenate([np.zeros(-s),x]);m=max(len(old),min(len(x),int(1.5*len(old)+.12*SR)));x=x[:m].copy();o=min(len(x)//3,int(.06*SR));x[-o:]*=np.linspace(1,0,o)
     y=x*LO/(loud(x)+1e-9);z=np.abs(y).max();return y if z<1.5 else y*1.5/z

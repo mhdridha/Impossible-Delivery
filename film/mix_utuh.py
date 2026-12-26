@@ -87,7 +87,7 @@ for a_,b_,w_ in KW:
     if z_<0:_g[max(0,q_.start-1200):q_.stop+600]=np.minimum(_g[max(0,q_.start-1200):q_.stop+600],10**(max(z_,-9)/20));print('  pelan',w_,round(a_,2),round(z_,1))
 duck*=np.convolve(np.pad(_g,1200,'edge'),np.hanning(2401)/np.hanning(2401).sum(),'valid')
 M=FXA*duck[:,None]+v[:,None];M*=np.minimum(1,(D-np.arange(N)/SR)/.08)[:,None];print('puncak',np.abs(M).max());M=np.tanh(M*1.05)/1.05
-wavfile.write('film/mix-utuh.wav',SR,(np.clip(M,-1,1)*32767).astype('int16'));json.dump({str(k):v for k,v in sorted(ep.USED.items())},open('film/used-epidemic.json','w'))
+wavfile.write('film/mix-utuh.wav',SR,(np.clip(M,-1,1)*32767).astype('int16'));json.dump({str(k):v for k,v in sorted(ep.USED.items()) if v},open('film/used-epidemic.json','w'))
 db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);W3=json.load(open('film/kata3.json'));s0=0
 for i,(a,b,t,_s) in enumerate(W3):
     if t[-1] in '.?!':

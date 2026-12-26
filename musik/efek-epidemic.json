@@ -51,7 +51,7 @@
 "id": "dd37de2f-bd8a-4c84-9a58-868f8dcf8426",
 "judul": "Water, Underwater, Movement, Underwater Texture, Bubbles, Scuba Diving, Submarine, Descend, Submerge, Drown",
 "detik": 8.642,
-"dipakai_ep1": 3
+"dipakai_ep1": 0
 },
 "9": {
 "id": "af70f40e-1577-48f0-983d-f0c6159ccb0e",
@@ -117,7 +117,7 @@
 "id": "dab2fd1b-8d28-460a-94a1-12448b101256",
 "judul": "Water, Splash, Hand Splash, Small, Singular 02",
 "detik": 6.972,
-"dipakai_ep1": 3
+"dipakai_ep1": 0
 },
 "20": {
 "id": "3fcb04f0-baef-456c-8c7f-185bdbdea6c9",
@@ -129,7 +129,7 @@
 "id": "cffad75f-d8b2-4c55-b32a-8f45f5b33202",
 "judul": "Water, Splash, Single, Small",
 "detik": 23.513,
-"dipakai_ep1": 2
+"dipakai_ep1": 0
 },
 "22": {
 "id": "9a3e88e3-1cbf-44ff-ba34-97bc61865f9e",
@@ -147,7 +147,7 @@
 "id": "1d8c576f-e9ca-46ab-9f92-e174798680bc",
 "judul": "Paper, Flutter, Money, Notes, Bills, Wad, Flick Through 05",
 "detik": 1.386,
-"dipakai_ep1": 5
+"dipakai_ep1": 0
 },
 "25": {
 "id": "5e81d3a4-8e7b-4ad8-8538-e730de8a6e6c",
@@ -159,13 +159,13 @@
 "id": "9b82111e-e309-4334-8141-686a2e1cf8b5",
 "judul": "Paper, Flutter, Money, Notes, Bills, Wad, Flick Through 04",
 "detik": 0.817,
-"dipakai_ep1": 1
+"dipakai_ep1": 0
 },
 "27": {
 "id": "1d8c1ea4-c152-4df5-ac60-1ba4a33d3eae",
 "judul": "Paper, Flutter, Money, Notes, Bills, Wad, Flick Through 02",
 "detik": 2.099,
-"dipakai_ep1": 1
+"dipakai_ep1": 0
 },
 "28": {
 "id": "30ee7524-594f-4c9c-9846-aeb621101234",
@@ -345,7 +345,7 @@
 "id": "81be77fe-7c6c-46d8-8d87-cb71e66b91b3",
 "judul": "Metal, Impact, Metal Rod, Drop On Solid Ground",
 "detik": 2.948,
-"dipakai_ep1": 3
+"dipakai_ep1": 0
 },
 "58": {
 "id": "c4e687c6-a201-4885-9655-4c9a56bcb356",
@@ -363,7 +363,7 @@
 "id": "c644fdf1-955b-4e1a-9bfa-f6b796279d60",
 "judul": "Objects, Gym, Dumbbell, Clang, Clank, Impact",
 "detik": 4.859,
-"dipakai_ep1": 2
+"dipakai_ep1": 0
 },
 "61": {
 "id": "3e0085c6-0235-4376-9b7b-eaa4efbdefae",
@@ -399,7 +399,7 @@
 "id": "8e7e3f28-f5cc-4f6c-9342-7e762b5b98a6",
 "judul": "Objects, Coin, Money, Coins, Drop 01",
 "detik": 1.818,
-"dipakai_ep1": 1
+"dipakai_ep1": 0
 },
 "67": {
 "id": "00a980c3-676f-4b21-842e-b4de0cdd8730",
@@ -423,7 +423,7 @@
 "id": "136a674f-61d1-4dbc-a4b7-961138404622",
 "judul": "Voices, Laugh, Male, Laughing, Laughs 04",
 "detik": 9.643,
-"dipakai_ep1": 3
+"dipakai_ep1": 0
 },
 "71": {
 "id": "16c0c3b2-9567-4ec0-a5cd-2c0e0cddf9f0",
@@ -441,7 +441,7 @@
 "id": "b28b953e-42d4-4234-a248-15fda2a9bf2f",
 "judul": "Voices, Laugh, Male, Laughing, Laughs 01",
 "detik": 8.533,
-"dipakai_ep1": 2
+"dipakai_ep1": 0
 },
 "74": {
 "id": "6f4bdf1f-8a4c-4188-b357-66d17c3b0781",
@@ -459,7 +459,7 @@
 "id": "2b8e42dc-2dfe-448c-ab09-28612ae12935",
 "judul": "Animals, Farm, Chicken, Clucks 01",
 "detik": 4.013,
-"dipakai_ep1": 2
+"dipakai_ep1": 0
 },
 "77": {
 "id": "944aada9-646f-4e91-a294-06bd9f8560c2",
@@ -483,7 +483,7 @@
 "id": "531ac303-4309-4813-9183-54a854b53070",
 "judul": "Birds, Fowl, Animal, Chicken, Clucking, Frightened",
 "detik": 35.963,
-"dipakai_ep1": 1
+"dipakai_ep1": 0
 },
 "81": {
 "id": "5a83aca7-47e3-45a6-83a9-45520b0a59a6",
@@ -507,7 +507,7 @@
 "id": "51c54e28-3680-4cca-8834-f42d4c57367a",
 "judul": "Voices, Reaction, Female, Gasp 02",
 "detik": 0.61,
-"dipakai_ep1": 2
+"dipakai_ep1": 0
 },
 "85": {
 "id": "91eafea5-4043-45ea-a631-57b5c24bd13a",
@@ -621,7 +621,7 @@
 "id": "d0ebe8dc-a0de-42a2-8e26-189d7c963236",
 "judul": "Voices, Reaction, Male, Gasp, Shock 03",
 "detik": 0.648,
-"dipakai_ep1": 1
+"dipakai_ep1": 0
 },
 "104": {
 "id": "c2d1a571-eb13-4ae6-bd64-0fa9f43087c0",
@@ -705,7 +705,7 @@
 "id": "a0bb79ba-782e-4864-b359-90c0de62a99d",
 "judul": "Voices, Laugh, Female, Happy Laugh",
 "detik": 1.359,
-"dipakai_ep1": 1
+"dipakai_ep1": 0
 },
 "118": {
 "id": "5af901bc-6bd0-4051-9e25-b6130570fa89",
@@ -759,7 +759,7 @@
 "id": "2d61baec-a854-4f76-a5dd-db416fe24fb9",
 "judul": "Voices, Efforts, Male 03, Grunt, Groan, Growl, Variations 02",
 "detik": 2.043,
-"dipakai_ep1": 1
+"dipakai_ep1": 0
 },
 "127": {
 "id": "7c7f1ff1-1123-4804-a26f-d7ebdfc8da9a",
@@ -855,7 +855,7 @@
 "id": "819d5c4b-d6fc-4427-8e9a-8141a8daa42d",
 "judul": "Cartoon, Boing, Jump, Spring",
 "detik": 5.02,
-"dipakai_ep1": 1
+"dipakai_ep1": 0
 },
 "143": {
 "id": "130281c1-bead-4e5a-82a7-f960cdb7271c",
@@ -921,7 +921,7 @@
 "id": "a33eceb8-e1c2-452a-9609-aa69c9d8f3f5",
 "judul": "Footsteps, Human, Sneakers, Concrete, Jog, Run, Close",
 "detik": 11.673,
-"dipakai_ep1": 5
+"dipakai_ep1": 0
 },
 "154": {
 "id": "6245804f-3d11-429a-8fde-f7428fbdcfab",
@@ -939,7 +939,7 @@
 "id": "edaeda71-014a-44e1-b402-03cdfcee09d6",
 "judul": "Water, Splash, Child Jump Into Pool, Straight Jump 02",
 "detik": 2.759,
-"dipakai_ep1": 1
+"dipakai_ep1": 0
 },
 "157": {
 "id": "84512149-bf27-4f8b-a69e-c798585d043b",
@@ -987,7 +987,7 @@
 "id": "3bf8d58a-04e8-48c6-9417-489af97a8d9f",
 "judul": "Wood, Impact, Thump, Hit, Hollow 02",
 "detik": 0.841,
-"dipakai_ep1": 1
+"dipakai_ep1": 0
 },
 "165": {
 "id": "2563d97c-a43a-495d-9f32-4818ed0a88ef",
@@ -1209,7 +1209,7 @@
 "id": "3e9598e8-9b58-4f11-baae-1e6ce5762f12",
 "judul": "Cartoon, Swish, Whoosh, Fast Pass",
 "detik": 0.282,
-"dipakai_ep1": 3
+"dipakai_ep1": 0
 },
 "202": {
 "id": "99f7ba99-6927-414f-be48-8868bd87cd16",
@@ -1305,7 +1305,7 @@
 "id": "bc5d8581-0e20-4bd6-9332-0fe923d7f3c5",
 "judul": "Objects, Luggage, Briefcase, Put Down On Floor x2",
 "detik": 1.0,
-"dipakai_ep1": 1
+"dipakai_ep1": 0
 },
 "218": {
 "id": "9625ea51-6f35-4227-a618-a620cdd199b4",
@@ -1317,7 +1317,7 @@
 "id": "66455d02-cf27-443d-9355-9f45d95a1cc8",
 "judul": "Mechanical, Latch, Briefcase, Handle, Slide Open, Close",
 "detik": 3.2,
-"dipakai_ep1": 1
+"dipakai_ep1": 0
 },
 "220": {
 "id": "5e330bfc-82ae-44e3-a641-de013808b070",
@@ -1371,7 +1371,7 @@
 "id": "f14ff2fa-beb1-4732-a782-f2e2d5673457",
 "judul": "Plastic, Break, Bottle, Empty, Crush",
 "detik": 2.676,
-"dipakai_ep1": 1
+"dipakai_ep1": 0
 },
 "229": {
 "id": "28ba7c43-b673-4550-a782-1dc35a627c75",

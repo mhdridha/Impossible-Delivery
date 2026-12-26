@@ -22,7 +22,7 @@ Butuh Google Chrome di `/usr/bin/google-chrome` dan ffmpeg. Semua perintah dijal
 | Coba gambar diam | `alat/coba.sh mata,x,y,sun "x:12.3,12.6" coba 8 230` |
 | Render bagian | `mesin/bagian.sh out/tes 3 .4 "x:11.9,13.2:mata,x,y,sun:3"` |
 | Render utuh kasar | `mesin/film.sh out/kasar 3 .4 28.08` (sekitar 20 menit di Biji) |
-| Render final | `mesin/film.sh out/final1 6 1 28.08` (sekitar 2 jam di Biji) |
+| Render final | `mesin/film.sh out/final1 6 1 28.08` (1 jam 45 menit di Biji) |
 | Kecilin buat diunduh | `python mesin/kecilkan.py out/kasar out/kasar.tar` |
 | Gabung jadi video | `SUARA=musik/campuran-pitfall.wav python film/join_utuh.py out/final1 out/episode-1.mp4` |
 

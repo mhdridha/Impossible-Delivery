@@ -7,8 +7,8 @@
 
 ## Urutan sisa episode 1
 1. User OK versi kasar.
-2. Ambil file asli efek suara dari Epidemic (sekarang masih file contoh), simpan di `musik/sfx_hq/` dengan nama `<nomor>_<nama asli>`, bikin ulang campuran suaranya.
-3. Render final di Biji: `mesin/film.sh out/final1 6 1 28.08`, ukuran penuh 1080 x 1920. Hasil ukur: sekitar 2 jam dengan 4 proses.
+2. ~~Ambil file asli efek suara~~ Beres 26 Desember: 72 efek dari file asli Epidemic. 25 efek yang ketutup total dibuang.
+3. Render final jalan di Biji sejak 26 Desember 18:28 (`out/final2`), perkiraan beres sekitar 20:10.
 4. Gabung, cek, kirim.
 5. Bikin 3 pilihan judul, deskripsi, thumbnail.
 6. Ingetin user nyambungin channel YouTube-nya di akun Epidemic **sebelum** upload, biar gak kena klaim musik.

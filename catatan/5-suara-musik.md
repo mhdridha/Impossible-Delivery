@@ -23,3 +23,8 @@
 ## Hak pakai
 - Epidemic: channel YouTube user harus disambungin di akun Epidemic sebelum upload.
 - Jangan unggah lagu atau efek mentahnya ke tempat umum.
+
+## Cara ambil file asli dari Epidemic
+- Link unduhannya cuma hidup sekitar 5 menit. Ambil per 20 efek, langsung unduh.
+- Pakai sedikit efek tapi sering, jangan 97 efek beda. Tiap efek makan kuota pas diambil. Target episode 2: 25-30 efek.
+- Pilih pakai file contoh dulu, ambil yang asli setelah user OK.
