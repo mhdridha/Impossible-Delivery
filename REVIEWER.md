@@ -19,6 +19,8 @@ Topiknya **beda-beda tiap episode**. Gak selalu sains, gak selalu makanan, gak s
 
 Semua topik: kalau aksinya berbahaya ditiru, tandai.
 
+Render dikerjain di GPU RTX 6000 (`catatan/9-target-gpu.md`). Jadi jangan nyederhanain ide cuma karena takut berat, dan tunjukin kalau ada adegan yang belum manfaatin itu.
+
 ## Baca dulu, berurutan
 1. `catatan/2-aturan-channel.md`
 2. `catatan/3-koreksi-bos.md`

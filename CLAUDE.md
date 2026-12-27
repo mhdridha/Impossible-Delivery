@@ -17,6 +17,7 @@ Baca berurutan: file ini, `catatan/1-status.md`, `catatan/2-aturan-channel.md`, 
 ## Batas
 - Jangan pakai, bikin, atau hapus apa pun di **Colab** kecuali user minta. Di sana ada kerjaan lain.
 - Render di **Biji** lewat konektor Tail, cuma di folder kerjanya (`/srv/pelabuhan`). Jangan ganggu program lain. Hentikan cuma proses yang dinyalain sendiri. Kredit Vultr habis sekitar 7–8 Januari 2027, jadi jangan simpan satu-satunya salinan di sana.
+- **Mesin target mulai episode 2: GPU RTX 6000.** Kualitas gambar dirancang buat itu, rinciannya di `catatan/9-target-gpu.md`. Lokasi mesinnya belum dikonfirmasi user.
 - Kunci, kata sandi, token: jangan pernah di chat atau di repo.
 - Semua musik dan efek suara dari **Epidemic**. ElevenLabs cuma buat suara orang.
 
