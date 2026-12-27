@@ -2,7 +2,10 @@
 
 ## Narator
 - **Lucan** (Lucan Rook) di ElevenLabs. Bos dermaga: **Adam**. Cari namanya lewat daftar suara.
-- Setelan rekaman persisnya gak kecatat di sini. Cek di riwayat ElevenLabs sebelum rekam episode 2, biar nadanya sama.
+- Setelan yang dipakai di dua episode: model `eleven_v4`, setelan bawaan, satu hasil. Tiap paragraf dibuka penanda gaya: `[energetic] [talking fast]`, `[tense]`, `[deadpan]`, `[amused]`, `[curious]`, `[mischievously]`.
+- Harga: setengah kredit per huruf, penanda ikut dihitung. Minta harga dulu lewat `estimate_only`, dan `generations_count` harus 1 (bawaannya 2, jadi bayar dobel).
+- Suara lain episode 2: bos = Adam, pelayan senior = Lord Alistair, pelanggan = Ann Hawes. Total 651 kredit.
+- Penyusun kalimat buat episode baru: `alat/susun_suara.py`, daftarnya di `film/suara-ep2/daftar.json`.
 - Satu rekaman buat seluruh naskah. Biaya episode 1: 618 kredit buat Lucan. Sebut biaya, tunggu OK.
 - Jangan dipercepat atau diperlambat. Yang boleh diatur cuma jeda antar kalimat (`film/susun4.py`).
 - Waktu tiap kata dicari gratis di mesin sendiri: `python film/sejajar.py rekaman.mp3 naskah.txt hasil.json`.

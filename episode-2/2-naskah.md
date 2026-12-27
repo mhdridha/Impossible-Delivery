@@ -2,9 +2,9 @@
 
 Topik: Sains (gerak)
 
-**Status:** udah direview GPT satu putaran. Nunggu OK user buat naskah dan rekam suara. Gambar belum dimulai.
+**Status:** dikunci. Udah direview GPT dan suaranya udah direkam 27 Desember 2026.
 
-**Panjang:** 193 kata, kira-kira 63 detik kalau lajunya sama kayak episode 1 (187 kata, 60,6 detik). Detik di tabel masih perkiraan.
+**Panjang:** 64,2 detik di rekaman asli. Detik di tabel masih perkiraan lama. Waktu yang bener ada di `film/suara-ep2/kata.json`.
 
 **Beda dari ide yang di-OK:** pelayan senior dikasih alasan kenapa pede. Dia belum pernah jatuhin steak, dan ini pertama kalinya kuah. Tanpa itu aneh, soalnya cara jepitnya bakal gagal tiap hari.
 
