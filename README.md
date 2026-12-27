@@ -14,6 +14,8 @@ Channel YouTube Shorts animasi, bahasa Inggris. Abang ojol nganterin pesanan ke 
 | `catatan/` | Status, aturan channel, koreksi dari bos, resep teknis, suara dan musik, naskah episode 1 |
 | `skill/` | Skill "impossible-deliveries" |
 | `aturan-ricks/` | Buku aturan Ricks Clips Style Kit (lisensi MIT, buatan @caesarscales) |
+| `REVIEWER.md` | Aturan buat GPT sebagai reviewer |
+| `episode-2/` | Ide, naskah, dan hasil review episode 2 |
 | `episode-1/` | Video final, thumbnail, judul, dan deskripsi |
 | `film/`, `open/`, file `.js` | Kode semua adegan dan tokoh |
 | `mesin/` | Perintah render di Biji |

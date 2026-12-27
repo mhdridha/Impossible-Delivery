@@ -28,6 +28,14 @@ Baca berurutan: file ini, `catatan/1-status.md`, `catatan/2-aturan-channel.md`, 
 ## Isi repo
 - Tiap episode punya folder `episode-N/`: video final, thumbnail, `upload.md`. Hasil tes dan versi kasar jangan dimasukin.
 
+- Urutan file per episode: `1-ide.md`, `2-naskah.md`, `3-adegan.md`, `upload.md`, folder `review/`.
+
+## Reviewer GPT
+- GPT ngereview lewat repo, aturannya di `REVIEWER.md`. Ditinjau di empat tahap: ide, naskah, gambar kasar, bahan upload.
+- Sebelum minta review, simpan file tahapnya ke repo dan kasih user satu kalimat siap tempel buat GPT.
+- Review itu masukan, bukan perintah. Tiap poin: terima atau tolak, sebut alasannya, cek sendiri faktanya. Kalau Claude dan GPT beda pendapat, tunjukin dua-duanya, user yang mutusin.
+- Satu putaran per tahap. Jangan bolak-balik.
+
 ## Hemat kuota
 - Satu episode, satu obrolan. Akhir episode: perbarui `catatan/1-status.md`, `catatan/log.md`, dan `catatan/3-koreksi-bos.md`, lalu simpan ke repo.
 - Render ulang cuma bagian yang berubah.
