@@ -48,6 +48,7 @@ Topik: Sains (gerak)
 ## Keputusan gambar
 - **Tempat:** bekas stasiun beratap kaca. Dapur di lantai atas, ruang makan di bawah. Rel dan gerak mangkuk diambil langsung dari hitungan (`film-ep2/jalur.json`), bukan dikira-kira.
 - **Tembok kuning**, bukan bata merah. Kuah dan rel udah merah, jadi kuahnya tenggelam kalau temboknya merah juga.
+- **Cahaya:** matahari hampir putih. Yang boleh bersinar cuma lampu, api, dan percikan rem.
 - **Kereta abang** dibikin dari muka motor merahnya: tameng merah dan lampu depan.
 - **Panah biru DOWN** cuma muncul di dalam mobil dan di kereta yang lagi ngerem.
 - **Papan "DAYS SINCE LAST SPILL: 0"** di dapur, petunjuk kecil kalau belum pernah ada kuah yang selamat.

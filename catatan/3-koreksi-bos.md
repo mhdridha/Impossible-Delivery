@@ -24,3 +24,4 @@ Semua ini pernah kejadian. Jangan diulang.
 
 ## Yang dia suka
 - Pembuka dengan aksi aneh, kamera masuk ke mata, tampilan matahari rendah, suara Lucan, lagu Pitfall.
+- **Barang putih jangan ikut bersinar** (28 Desember 2026). User nanya kenapa ada cahaya kuning di ayam dan tokoh lain. Sebabnya batas pendar terlalu rendah dan matahari terlalu oranye. Pendar cuma buat lampu, api, dan percikan. Cek ayam dan topi koki tiap ganti cahaya.

@@ -2,7 +2,7 @@
 import cv2,json,sys,subprocess,re,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 sys.path.insert(0,'film');import grade
-D,A,O=sys.argv[1:4];W,H=720,1280;FPS=30;K=json.load(open('film/../film/suara-ep2/kata.json'));G=grade.make(1.02,.05)
+D,A,O=sys.argv[1:4];W,H=720,1280;FPS=30;K=json.load(open('film/../film/suara-ep2/kata.json'));G=grade.make(1.04,.02)
 # adegan mulai di kata ke-berapa: [kata, kemunculan ke-n]
 M=[('He',1),('then',1),('No',1),('One',1),('You',1),('and',2),('The',1),('Is',1),("It's",1),('The',2),('The',3),('He',2),('Then',1),('Thirty',1),('straight',1),('Upside',1),('speed',1),('The',4),('But',1),('His',1),("doesn't.",1),('Now',1),('And',1),('It',1),("Doesn't",1),('Wait,',1),('You',2),('For',1),("It's",2),('The',5),('The',6),('So',1),('So',2),('Then',2),("It's",3),('Send',1)]
 def cari(w,n):

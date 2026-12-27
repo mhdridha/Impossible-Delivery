@@ -8,16 +8,16 @@ const sm=(u,f,o={})=>new T.ShaderMaterial({uniforms:u,vertexShader:vs,fragmentSh
 const pass=(m,t)=>{quad.material=m;r.setRenderTarget(t);r.render(fsS,oc)};
 let sc=1,RT,AC,BL,bloom;export function size(s){sc=s;const w=W*s|0,h=H*s|0,o={type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter};RT=new T.WebGLRenderTarget(w,h,o);AC=new T.WebGLRenderTarget(w,h,{...o,depthBuffer:false,type:T.FloatType});BL=new T.WebGLRenderTarget(W/2,H/2,o);bloom=new UnrealBloomPass(new T.Vector2(W/2,H/2),.5,.7,0);bloom.renderToScreen=false}
 const mA=sm({c:{value:null},k:{value:1}},'varying vec2 u;uniform sampler2D c;uniform float k;void main(){vec3 a=min(texture2D(c,u).rgb,vec3(9.));gl_FragColor=vec4(a*k,k);}',{blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,transparent:true});
-const mB=sm({c:{value:null}},'varying vec2 u;uniform sampler2D c;void main(){vec3 a=texture2D(c,u).rgb;float m=max(a.r,max(a.g,a.b));gl_FragColor=vec4(min(a,vec3(6.))*smoothstep(1.15,2.6,m),1.);}');
-export const G={ex:{value:1},c:{value:null},b:{value:null},t:{value:0},sun:{value:new T.Vector3()},flare:{value:0},sat:{value:1.26},px:{value:new T.Vector2()}};
-const mC=sm(G,`varying vec2 u;uniform sampler2D c,b;uniform float ex,t,flare,sat;uniform vec3 sun;uniform vec2 px;
+export const mB=sm({c:{value:null},th:{value:new T.Vector2(1.15,2.6)}},'varying vec2 u;uniform sampler2D c;uniform vec2 th;void main(){vec3 a=texture2D(c,u).rgb;float m=max(a.r,max(a.g,a.b));gl_FragColor=vec4(min(a,vec3(6.))*smoothstep(th.x,th.y,m),1.);}');
+export const G={ex:{value:1},c:{value:null},b:{value:null},t:{value:0},sun:{value:new T.Vector3()},flare:{value:0},sat:{value:1.26},bl:{value:.55},px:{value:new T.Vector2()}};
+const mC=sm(G,`varying vec2 u;uniform sampler2D c,b;uniform float ex,t,flare,sat,bl;uniform vec3 sun;uniform vec2 px;
  float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+t*3.1)*43758.5453);}
  vec3 tm(vec3 x){ // filmic curve on a slightly desaturated mix, keeps highlights soft
   mat3 a=mat3(.856627,.137319,.11189,.0951212,.761242,.0767994,.0482516,.101439,.811302),k=mat3(1.1271,-.14132976,-.14132976,-.11060664,1.157823,-.11060664,-.0164935,-.0164935,1.251936);
   x=a*x;x=clamp(log2(max(x,1e-6)),-12.47393,4.026069);x=(x+12.47393)/16.5;vec3 q=x*x,w=q*q;x=15.5*w*q-40.14*w*x+31.96*w-6.868*q*x+.4298*q+.1191*x-.00232;return k*x;}
  void main(){vec2 d=(u-.5);vec3 a=vec3(texture2D(c,u+d*.0007).r,texture2D(c,u).g,texture2D(c,u-d*.0007).b);
   vec3 sh=a*4.-texture2D(c,u+vec2(px.x,0)).rgb-texture2D(c,u-vec2(px.x,0)).rgb-texture2D(c,u+vec2(0,px.y)).rgb-texture2D(c,u-vec2(0,px.y)).rgb;a=max(a+sh*.16,0.);
-  a+=texture2D(b,u).rgb*.55;float g=distance((u-sun.xy)*vec2(1.,1.777),vec2(0.));a+=vec3(1.,.82,.55)*flare*(exp(-g*2.6)*.30+exp(-g*9.)*.5);
+  a+=texture2D(b,u).rgb*bl;float g=distance((u-sun.xy)*vec2(1.,1.777),vec2(0.));a+=vec3(1.,.82,.55)*flare*(exp(-g*2.6)*.30+exp(-g*9.)*.5);
   a*=ex*(1.-.62*dot(d,d));a=tm(a);a=pow(max(a,0.),vec3(1.20));float l=dot(a,vec3(.2126,.7152,.0722));a=mix(vec3(l),a,sat);a+=(1.-l)*l*vec3(.018,.0,-.022)*2.*(l-.35);
   a+=(h(floor(u*vec2(1080.,1920.)))-.5)*.022*(1.-.5*l);gl_FragColor=vec4(clamp(a,0.,1.),1.);}`);
 export const cv=document.createElement('canvas');cv.width=W;cv.height=H;export const g2=cv.getContext('2d');
