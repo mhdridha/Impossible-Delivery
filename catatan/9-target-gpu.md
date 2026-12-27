@@ -1,8 +1,10 @@
-# Mesin target: GPU RTX 6000 (arahan user, 27 Desember 2026)
+# Mesin: GPU L4, kualitas setara RTX 6000 (arahan user, 27 Desember 2026)
 
-Video mulai episode 2 dikerjain buat RTX 6000. Tenaganya harus kelihatan di gambar, bukan cuma bikin render lebih cepat.
+Kata user: "Lepas semua batas. Anggap aja lo pakai GPU rtx 6000 padahal render nya cuma di L4."
 
-**Belum pasti:** mesinnya di mana dan kapan boleh dipakai. Kalau itu Colab, larangan Colab di `CLAUDE.md` tetap berlaku sampai user bilang boleh.
+Artinya: rancang gambar tanpa ditahan soal mesin, lalu render di L4. Kalau berat, yang nambah itu waktu render, bukan kualitas yang turun. Kalau ada yang beneran gak muat di L4, bagi per lapisan atau per bagian dulu. Kalau tetap gak bisa, kasih tahu user sebelum ngurangin apa pun.
+
+**Tempatnya:** Colab. Nyalain mesin L4 sendiri, jangan numpang di mesin kerjaan lain yang lagi jalan. Izin nyalain mesin kedua selagi kerjaan lain jalan masih ditanyain ke user.
 
 ## Yang dinaikin, urut dari yang paling kelihatan
 1. **Gerak halus.** Episode 1 cuma 6 lapis per gambar, jadi kelihatan berlapis pas ngebut. Naikin ke 32-64.
