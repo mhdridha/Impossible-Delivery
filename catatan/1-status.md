@@ -10,6 +10,9 @@
 2. Sambungin channel YouTube di akun Epidemic, **sebelum** upload.
 3. Upload. Habis itu catat tanggal dan hasilnya di `catatan/log.md`.
 
+4. Putusin: ganti dua kalimat biar lebih jelas ("It's a delivery. To the ocean floor." dan "...it gets crushed."), atau biarin.
+5. Nama channel baru, soalnya niche udah melebar.
+
 ## Kelemahan yang udah diketahui
 - Kamera masih kalem di detik 5–7 (papan taruhan) dan 41–42 (kapal Pancake).
 - Pas gerak paling cepat, gambar kelihatan berlapis kalau di-pause. Kalau mau lebih halus, naikin N dari 6 ke 10 (waktu render ikut naik).
@@ -17,4 +20,4 @@
 - Naskah di Claude Docs "Naskah Impossible Deliveries" masih versi lama. Yang benar ada di `catatan/6-episode-1.md`.
 
 ## Episode 2
-Belum dipilih ceritanya. Mulai dari riset: cek dulu di YouTube idenya udah banyak atau belum. Buka obrolan baru.
+Calon: sup digantung di roller coaster, topik sains. Lihat `episode-2/1-ide.md`. Nunggu OK user.

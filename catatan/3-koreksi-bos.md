@@ -19,6 +19,8 @@ Semua ini pernah kejadian. Jangan diulang.
 | Musik gak kedengeran di HP | Ukur volume musik seperti speaker HP, bukan speaker besar |
 | Ngasih link | Kasih urutan menu |
 | Jawaban kepanjangan dan teknis | Pendek dan polos |
+| Penonton gak ngerti siapa ngapain dan kenapa (episode 1 gak pernah bilang ini pengiriman) | Tujuan dan bahaya jelas dalam 10 detik pertama |
+| Semua episode soal order makanan | Topik ganti tiap episode, kayak Ricks |
 
 ## Yang dia suka
 - Pembuka dengan aksi aneh, kamera masuk ke mata, tampilan matahari rendah, suara Lucan, lagu Pitfall.

@@ -17,7 +17,7 @@ Bahasa Indonesia gw/lo, pendek, polos, tanpa istilah teknis, tanpa link. Tutup d
 
 ## Alur satu episode
 Berhenti dan minta OK di tiap tanda **[OK]**.
-1. **Riset.** Cari ide nganterin barang biasa ke tempat mustahil. Cek YouTube, buang yang udah banyak. Kasih 3 ide, tiap ide satu kalimat pembuka. **[OK]**
+1. **Riset.** Arah channel: abang ngelakuin hal yang kelihatan bego, ternyata ada alasannya. Topik ganti tiap episode (sains, psikologi, duit, alam). Alasannya nyata, kejadiannya karangan sendiri. Cek YouTube 60 hari terakhir, buang yang udah banyak. Kasih 3 ide, tiap ide satu kalimat pembuka. **[OK]** Lalu minta review GPT lewat `REVIEWER.md`.
 2. **Naskah** bahasa Inggris, 145–250 kata, pola: aksi aneh, diledekin, makin parah, "Wait, why...?", satu contoh sehari-hari, penutup ironis yang balik ke pembuka. Cek angka sainsnya ke sumber. **[OK]**
 3. **Suara.** Sebut biaya kredit dulu **[OK]**. Satu rekaman Lucan buat semua kalimat. Cari waktu tiap kata.
 4. **Gambar kasar** satu lembar, tiap kalimat minimal satu gambar. **[OK]**

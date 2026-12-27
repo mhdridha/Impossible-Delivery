@@ -20,3 +20,19 @@ Pola "Everyone laughed... his rival..." mulai rame. Pembeda kita: abang ojol, ay
 ## Usulan bank (belum di-OK user)
 - Tokoh inti dipakai terus: abang, ayam, saingan, ibu hujan kuning. Pekerja dermaga jadi figuran. Dibikin rapi jadi satu lembar.
 - Set dibikin per episode, habis dipakai masuk bank. Yang udah ada: dermaga, laut dalam.
+
+## Cek kedua, 27 Desember 2026 malam: fakta terkenal udah penuh semua
+Enam ide dari topik beda-beda dicek. Semuanya punya banyak video baru, kebanyakan umurnya di bawah 60 hari:
+
+| Ide | Topik | Hasil |
+|---|---|---|
+| Mata dilukis di pantat sapi biar singa takut | Hewan | Penuh, minimal 6 Shorts dalam 45 hari |
+| Menu super mahal yang gak niat dijual | Duit | Penuh, minimal 6 dalam 25 hari |
+| Lubang palsu dilukis di jalan | Psikologi | Penuh, minimal 5 dalam 35 hari |
+| Uang 20 dolar dilelang laku 200 | Duit | Penuh, minimal 5 dalam 20 hari |
+| Jalan ditutup malah lancar (Braess) | Psikologi | Penuh, minimal 8 dalam 30 hari |
+| Keledai jaga domba | Hewan | Mulai rame, ada yang umurnya 8 hari |
+
+Ada juga channel dengan konsep yang sama: Yet It Worked.
+
+**Kesimpulan:** nyeritain ulang fakta terkenal pasti nabrak orang lain. Yang masih kosong itu kejadian karangan sendiri dengan alasan nyata, kayak pizza di dasar laut dan sup di roller coaster.

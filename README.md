@@ -1,6 +1,6 @@
 # Impossible Deliveries
 
-Channel YouTube Shorts animasi, bahasa Inggris. Abang ojol nganterin pesanan ke tempat yang mustahil, terus kita lihat apa kata sains.
+Channel YouTube Shorts animasi, bahasa Inggris. Abang ojol ngelakuin hal yang kelihatan bego, ternyata ada alasannya. Topiknya beda tiap episode. Nama channel masih sementara.
 
 **Buat obrolan baru, cukup ketik:**
 
