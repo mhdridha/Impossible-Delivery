@@ -12,7 +12,7 @@ def kapp(x,S,ang,h):   # trapesium halus: naik kosinus di porsi h tiap ujung
     if x<a: return top*(1-math.cos(math.pi*x/a))/2, top*math.pi/a*math.sin(math.pi*x/a)/2
     if x>S-a: y=S-x; return top*(1-math.cos(math.pi*y/a))/2, -top*math.pi/a*math.sin(math.pi*y/a)/2
     return top,0.
-def sim(loopS=22.,halus=.5,ar=.5,masuk=.3,keluar=.3,L=.6,delta=.03,R=.09,h=.055,turun=8.6,lengkung=50,dt=2e-4,zs=.03,zp=.06):
+def sim(loopS=22.,halus=.5,ar=.5,masuk=.3,keluar=.3,L=.6,delta=.03,R=.09,h=.055,turun=8.6,lengkung=50,dt=2e-4,zs=.03,zp=.06,rekam=None):
     seg,_=bikin(turun,lengkung,loopS,halus); seg=[list(s) for s in seg]
     # panjang miring biar total turun = turun: hitung turun di dua lengkung
     def dy(S,a0,ang,hh):
@@ -53,7 +53,9 @@ def sim(loopS=22.,halus=.5,ar=.5,masuk=.3,keluar=.3,L=.6,delta=.03,R=.09,h=.055,
         q=M.setdefault(fase,[0,0,0,9.]); q[0]=max(q[0],nj); q[1]=max(q[1],ng); q[2]=max(q[2],abs(math.degrees(th))); q[3]=min(q[3],Gn/g)
         if tr is not None and bibir is None and nj>2: bibir=(t-tr,v)
         cjp+=cjpp*dt; cj+=cjp*dt; alp+=alpp*dt; al+=alp*dt; chp+=chpp*dt; ch+=chp*dt
-        b+=bp*dt; y+=v*math.sin(b)*dt; v=max(v+A*dt,0 if tr is None else 0); x+=v*dt; t+=dt
+        b+=bp*dt; y+=v*math.sin(b)*dt; XX=(XX+v*math.cos(b)*dt) if t>0 else 0.; SS=(SS+v*dt) if t>0 else 0.
+        if rekam is not None: rekam.append((t,SS,XX,y,b,v,th,f,ph,fase))
+        v=max(v+A*dt,0 if tr is None else 0); x+=v*dt; t+=dt
         if fase=='loop':
             if y>puncak: puncak=y; vp=v; gpunc=gn/g
         if x>=S and i<7:

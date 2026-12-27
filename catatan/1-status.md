@@ -20,4 +20,4 @@
 - Naskah di Claude Docs "Naskah Impossible Deliveries" masih versi lama. Yang benar ada di `catatan/6-episode-1.md`.
 
 ## Episode 2
-Sup digantung di roller coaster, topik sains. Naskah versi 2 (`episode-2/2-naskah.md`) dan rekaman suara di-OK user 27 Desember 2026. Suara udah direkam: 64,2 detik, bahannya di `film/suara-ep2/`, waktu tiap kata di `kata.json`. Nunggu user dengerin. Berikutnya gambar kasar, mulai dari ruang makan, dapur, dan rel. Belum ada gambar atau render.
+Sup digantung di roller coaster, topik sains. Naskah dikunci, suara selesai (64,2 detik, `film/suara-ep2/`). Gambar kasar 36 adegan selesai, daftarnya di `episode-2/3-adegan.md`, kodenya di `film-ep2/` (resto = tempat, tokoh = pemain, dunia = gabungan, papan = adegan, mobil = contoh kopi, jalur = gerak dari hitungan). Nunggu OK user, terus satu putaran review GPT. Belum ada animasi atau render.
