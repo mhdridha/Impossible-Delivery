@@ -2,7 +2,7 @@
 
 Topik: Sains (gerak)
 
-**Status:** ide udah direview satu putaran. Lanjut ke naskah setelah user OK.
+**Status:** di-OK user 27 Desember 2026. Lanjut di `2-naskah.md`.
 
 **Kalimat pembuka:** He hung a bowl of soup from a string, then sent it down a roller coaster.
 
