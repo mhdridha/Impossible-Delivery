@@ -20,4 +20,4 @@
 - Naskah di Claude Docs "Naskah Impossible Deliveries" masih versi lama. Yang benar ada di `catatan/6-episode-1.md`.
 
 ## Episode 2
-Calon: sup digantung di roller coaster, topik sains. Lihat `episode-2/1-ide.md`. Nunggu OK user.
+Sup digantung di roller coaster, topik sains. Ide di-OK user 27 Desember 2026. Naskah versi 1 ada di `episode-2/2-naskah.md`: nunggu OK user, terus satu putaran review GPT (`review/naskah-gpt.md`). Belum ada suara, gambar, atau render.

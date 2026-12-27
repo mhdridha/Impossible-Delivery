@@ -4,7 +4,7 @@ Topik: Sains (gerak)
 
 **Status:** nunggu user baca, terus satu putaran review GPT. Suara dan gambar belum dimulai.
 
-**Panjang:** 211 kata, kira-kira 68 detik kalau lajunya sama kayak episode 1 (187 kata, 60,6 detik). Detik di tabel masih perkiraan.
+**Panjang:** 196 kata, kira-kira 64 detik kalau lajunya sama kayak episode 1 (187 kata, 60,6 detik). Detik di tabel masih perkiraan.
 
 **Beda dari ide yang di-OK:** pelayan senior dikasih alasan kenapa pede. Dia belum pernah jatuhin steak, dan ini pertama kalinya kuah. Tanpa itu aneh, soalnya cara jepitnya bakal gagal tiap hari.
 
@@ -23,50 +23,48 @@ Topik: Sains (gerak)
 | 11.0 | Narator | The whole kitchen loses it. | Semua tukang masak ngakak, ada yang megangin panci |
 | 12.6 | Tukang masak | Is that soup or a yo-yo? | Dia niruin main yo-yo pakai sendok sayur |
 | 14.6 | Narator | It's tomato. The chicken checked. | Ayam di helm ngintip ke mangkuk, lega |
-| 16.2 | Narator | The head waiter has never dropped a steak, so he clamps his bowl down tight. | Pelayan senior muter baut penjepit, kencengin sekali lagi, senyum |
+| 16.2 | Narator | The head waiter's never dropped a steak. He clamps his bowl down tight. | Pelayan senior muter baut penjepit, kencengin sekali lagi, senyum |
 
-## Meluncur (mulai kira-kira detik 21)
-
-| Detik | Suara | Kalimat | Gambar |
-|---|---|---|---|
-| 21.1 | Narator | Then they let go. | Dua kereta di dua rel sejajar, jatuh bareng |
-| 22.4 | Narator | Thirty miles an hour, straight into the loop. | Kamera di antara dua mangkuk, terus ketinggalan di belakang |
-| 25.0 | Narator | Upside down, speed pins both soups in. | Kamera masuk ke dalam kuah, lihat ruang makan kebalik lewat permukaannya |
-| 27.2 | Narator | Not a drop. | Pelanggan di bawah lingkaran nengok ke atas, nadahin serbet. Kering |
-| 28.2 | Narator | The head waiter's already taking a bow. | Dia nunduk ke pelanggan, belakangnya dua kereta masih ngebut |
-
-## Rem (mulai kira-kira detik 30)
+## Meluncur (mulai kira-kira detik 20)
 
 | Detik | Suara | Kalimat | Gambar |
 |---|---|---|---|
-| 30.5 | Narator | But then... the brakes. | Rem nyala, percikan api di rel. Gerak melambat |
-| 31.8 | Narator | His bowl stops. His soup doesn't. | Mangkuk diam, kuah naik jadi ombak dan lepas dari bibir |
-| 33.7 | Narator | Splash! | Nyembur ke buku menu yang diangkat pelanggan. Gak ada orang yang kesiram |
-| 34.0 | Narator | Now the soup's really on the menu. | Buku menu turun pelan, muka pelanggan bersih, menunya merah |
-| 36.3 | Narator | And the bowl on a string? | Potong ke mangkuk abang, waktu yang sama |
-| 38.3 | Narator | It swings out like a wrecking ball. | Mangkuk ngayun jauh ke depan, lewat persis di depan hidung pelanggan |
-| 40.5 | Narator | And doesn't spill a drop. | Kuah cuma beriak. Pelanggan melongo |
+| 20.4 | Narator | Then they let go. | Dua kereta di dua rel sejajar, jatuh bareng |
+| 21.7 | Narator | Thirty miles an hour, straight into the loop. | Kamera di antara dua mangkuk, terus ketinggalan di belakang |
+| 24.3 | Narator | Upside down, speed pins both soups in. | Kamera masuk ke dalam kuah, lihat ruang makan kebalik lewat permukaannya. Pelanggan di bawah nadahin serbet, tetap kering |
+| 26.6 | Narator | The head waiter's already taking a bow. | Dia nunduk ke pelanggan, belakangnya dua kereta masih ngebut |
 
-## Kenapa (mulai kira-kira detik 42)
+## Rem (mulai kira-kira detik 29)
 
 | Detik | Suara | Kalimat | Gambar |
 |---|---|---|---|
-| 42.1 | Narator | Wait, why does the loose one win? | Ayam miringin kepala. Kamera masuk ke matanya |
-| 44.4 | Narator | You see, brake hard with a full coffee, and it jumps out the front. | Di dalam mobil, gelas kopi di tempat gelas, kopinya lompat ke dasbor |
-| 48.9 | Narator | Because for a second, down isn't down. It's down and forward. | Panah besar di ruangan miring ke depan. Lampu gantung dan serbet ikut miring |
-| 52.5 | Narator | It's called effective gravity. | Dua kata itu nongol besar |
-| 53.8 | Narator | The clamp holds his bowl flat, so the soup leaves. | Mangkuk senior dibelah dari samping, kuah lari ngikutin panah |
-| 57.1 | Narator | But the string lets the bowl tilt too. | Mangkuk abang dibelah, ikut miring sejajar panah |
-| 59.6 | Narator | So that soup thinks it's sitting on a table. | Gambar diputar sampai mangkuk abang tegak: kelihatan persis kayak di atas meja |
+| 28.9 | Narator | But then... the brakes. | Rem nyala, percikan api di rel. Gerak melambat |
+| 30.1 | Narator | His bowl stops. His soup doesn't. | Mangkuk diam, kuah naik jadi ombak, lepas dari bibir, nyembur ke buku menu yang diangkat pelanggan. Gak ada orang yang kesiram. Bunyi cipratan gantiin kata |
+| 32.1 | Narator | Now the soup's really on the menu. | Buku menu turun pelan, muka pelanggan bersih, menunya merah |
+| 34.4 | Narator | And the bowl on a string? | Potong ke mangkuk abang, waktu yang sama |
+| 36.3 | Narator | It swings like a wrecking ball. | Mangkuk ngayun jauh ke depan, lewat persis di depan hidung pelanggan |
+| 38.3 | Narator | Doesn't spill a drop. | Kuah cuma beriak. Pelanggan melongo |
 
-## Penutup (mulai kira-kira detik 63)
+## Kenapa (mulai kira-kira detik 40)
 
 | Detik | Suara | Kalimat | Gambar |
 |---|---|---|---|
-| 62.6 | Narator | So the new guy keeps his job. | Bos nempelin pin WAITER, abang bangga |
-| 64.8 | Narator | Until table nine takes a sip. | Sendok masuk mulut. Satu ruangan nunggu |
-| 66.8 | Pelanggan | It's cold. | Muka datar |
-| 67.4 | Pelanggan | Send it back. | Dia mencet tombol balik. Tali menegang, kereta ketarik naik, abang melotot. Potong |
+| 39.5 | Narator | Wait, why does the loose one win? | Ayam miringin kepala. Kamera masuk ke matanya |
+| 41.8 | Narator | You see, brake hard with a full coffee, and it jumps out the front. | Di dalam mobil, gelas kopi di tempat gelas, kopinya lompat ke dasbor |
+| 46.4 | Narator | For a second, down tilts forward. | Panah besar di ruangan miring ke depan. Lampu gantung dan serbet ikut miring |
+| 48.3 | Narator | It's called effective gravity. | Dua kata itu nongol besar |
+| 49.6 | Narator | The clamp holds his bowl flat, so the soup leaves. | Mangkuk senior dibelah dari samping, kuah lari ngikutin panah |
+| 52.8 | Narator | The string lets the bowl tilt too. | Mangkuk abang dibelah, ikut miring sejajar panah |
+| 55.1 | Narator | So the soup thinks it's on a table. | Gambar diputar sampai mangkuk abang tegak: kelihatan persis kayak di atas meja |
+
+## Penutup (mulai kira-kira detik 58)
+
+| Detik | Suara | Kalimat | Gambar |
+|---|---|---|---|
+| 57.7 | Narator | So the new guy keeps his job. | Bos nempelin pin WAITER, abang bangga |
+| 60.0 | Narator | Until table nine takes a sip. | Sendok masuk mulut. Satu ruangan nunggu |
+| 61.9 | Pelanggan | It's cold. | Muka datar |
+| 62.6 | Pelanggan | Send it back. | Dia mencet tombol balik. Tali menegang, kereta ketarik naik, abang melotot. Potong |
 
 ## Tes mangkuk (hitungan komputer, bukan percobaan asli)
 
