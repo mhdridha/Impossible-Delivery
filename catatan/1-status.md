@@ -30,7 +30,7 @@ Kode di `film-ep2/`:
 - Render: `bash alat/render_kasar.sh ../film-ep2/gerak out/k1 3 .36 2 30 [adegan,adegan]`. Gabung: `python3 film-ep2/rakit.py out/k1 suara.mp3 hasil.mp4 720`.
 - Biji: foldernya `/srv/pelabuhan/ep2`. Jatah memorinya 6 GB, jadi paling banyak 3 proses. 5 proses langsung mati semua. Di sini lebih cepat tanpa `cepat.env`.
 
-**Cahaya baru (usulan, nunggu OK user):** setelannya di `CH` paling atas `film-ep2/resto.js`. Matahari per lajur di latar, latar diredupin, garis terang di pinggir tokoh, bayangan gak sehitam dulu. Video kasar yang udah dikirim masih cahaya lama. Habis OK: render ulang kasar semua adegan.
+**Cahaya dan warna baru (usulan, nunggu OK user):** baca `catatan/10-cahaya-warna.md`. Ada dua pilihan: three.js yang dibenerin, dan ray tracing Blender. Video kasar yang udah dikirim masih warna lama.
 
 Yang masih lemah:
 - Belum ada lagu dan efek suara.

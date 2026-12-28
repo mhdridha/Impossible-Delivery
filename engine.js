@@ -13,16 +13,19 @@ export const mA=sm({c:{value:null},k:{value:1},dp:{value:null},ip:{value:new T.M
  void main(){vec3 a=min(texture2D(c,u).rgb,vec3(9.));if(sb.w>0.){float z=texture2D(dp,u).r;vec4 v=ip*vec4(u*2.-1.,z*2.-1.,1.);vec3 p=(mw*vec4(v.xyz/v.w,1.)).xyz-cp;if(z<.99999)a*=1.-hd.z*smoothstep(hd.x,hd.x*hd.y,distance(p+cp,hp));float L=length(p);p/=L;L=min(L,z<.99999?sb.z:12.);float w=6.28319/sb.x,y_=max(sd.y,.2),s=(sd.x+.35*sd.z)/y_,q0=(cp.x+.35*cp.z-cp.y*s)*w+sb.y,dq=(p.x+.35*p.z-p.y*s)*w*L,m=abs(dq)<.02?f1(q0):(F1(q0+dq)-F1(q0))/dq;
   float g=max(dot(p,sd),0.);a+=sc*sb.w*L*max(m,0.)*(.7+.8*g*g);}gl_FragColor=vec4(a*k,k);}`,{blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,transparent:true});
 export const mB=sm({c:{value:null},th:{value:new T.Vector2(1.15,2.6)}},'varying vec2 u;uniform sampler2D c;uniform vec2 th;void main(){vec3 a=texture2D(c,u).rgb;float m=max(a.r,max(a.g,a.b));gl_FragColor=vec4(min(a,vec3(6.))*smoothstep(th.x,th.y,m),1.);}');
-export const G={ex:{value:1},c:{value:null},b:{value:null},t:{value:0},sun:{value:new T.Vector3()},flare:{value:0},sat:{value:1.26},bl:{value:.55},px:{value:new T.Vector2()}};
-const mC=sm(G,`varying vec2 u;uniform sampler2D c,b;uniform float ex,t,flare,sat,bl;uniform vec3 sun;uniform vec2 px;
+export const G={ex:{value:1},c:{value:null},b:{value:null},t:{value:0},sun:{value:new T.Vector3()},flare:{value:0},sat:{value:1.26},bl:{value:.55},nt:{value:0},px:{value:new T.Vector2()}};
+const mC=sm(G,`varying vec2 u;uniform sampler2D c,b;uniform float ex,t,flare,sat,bl,nt;uniform vec3 sun;uniform vec2 px;
  float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+t*3.1)*43758.5453);}
  vec3 tm(vec3 x){ // filmic curve on a slightly desaturated mix, keeps highlights soft
   mat3 a=mat3(.856627,.137319,.11189,.0951212,.761242,.0767994,.0482516,.101439,.811302),k=mat3(1.1271,-.14132976,-.14132976,-.11060664,1.157823,-.11060664,-.0164935,-.0164935,1.251936);
   x=a*x;x=clamp(log2(max(x,1e-6)),-12.47393,4.026069);x=(x+12.47393)/16.5;vec3 q=x*x,w=q*q;x=15.5*w*q-40.14*w*x+31.96*w-6.868*q*x+.4298*q+.1191*x-.00232;return k*x;}
+ // nt=1: warna dibiarkan bersih (Khronos PBR Neutral, sama kayak kit Ricks). nt=0: kurva film lama, episode 1
+ vec3 tn(vec3 c){float x=min(c.r,min(c.g,c.b)),o=x<.08?x-6.25*x*x:.04;c-=o;float p=max(c.r,max(c.g,c.b));if(p<.76)return c;float d=.24,q=1.-d*d/(p+d-.76);c*=q/p;float g=1.-1./(.15*(p-q)+1.);return mix(c,vec3(q),g);}
+ vec3 oe(vec3 c){c=clamp(c,0.,1.);return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
  void main(){vec2 d=(u-.5);vec3 a=vec3(texture2D(c,u+d*.0007).r,texture2D(c,u).g,texture2D(c,u-d*.0007).b);
   vec3 sh=a*4.-texture2D(c,u+vec2(px.x,0)).rgb-texture2D(c,u-vec2(px.x,0)).rgb-texture2D(c,u+vec2(0,px.y)).rgb-texture2D(c,u-vec2(0,px.y)).rgb;a=max(a+sh*.16,0.);
   a+=texture2D(b,u).rgb*bl;float g=distance((u-sun.xy)*vec2(1.,1.777),vec2(0.));a+=vec3(1.,.82,.55)*flare*(exp(-g*2.6)*.30+exp(-g*9.)*.5);
-  a*=ex*(1.-.62*dot(d,d));a=tm(a);a=pow(max(a,0.),vec3(1.20));float l=dot(a,vec3(.2126,.7152,.0722));a=mix(vec3(l),a,sat);a+=(1.-l)*l*vec3(.018,.0,-.022)*2.*(l-.35);
+  a*=ex*(1.-.62*dot(d,d));if(nt>.5)a=oe(tn(a));else{a=tm(a);a=pow(max(a,0.),vec3(1.20));}float l=dot(a,vec3(.2126,.7152,.0722));a=mix(vec3(l),a,sat);a+=(1.-nt)*(1.-l)*l*vec3(.018,.0,-.022)*2.*(l-.35);
   a+=(h(floor(u*vec2(1080.,1920.)))-.5)*.022*(1.-.5*l);gl_FragColor=vec4(clamp(a,0.,1.),1.);}`);
 export const cv=document.createElement('canvas');cv.width=W;cv.height=H;export const g2=cv.getContext('2d');
 const hal=(i,b)=>{let f=1,x=0;while(i>0){f/=b;x+=f*(i%b);i=Math.floor(i/b)}return x};
