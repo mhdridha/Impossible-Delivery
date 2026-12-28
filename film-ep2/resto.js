@@ -4,10 +4,24 @@ import * as T from 'three';import * as E from '../engine.js';import {RoundedBoxG
 import {V,add,grp,std,tex,pix,lerp,clamp,ss,rng,noise,fbm,woodTex} from '../base.js';import {lathe} from '../lib.js';import {sign,tube,MAT} from '../open/harbor.js';import {rough,sky,uT} from '../film/nyata.js';import {cloth} from '../open/rig.js';
 const phy=o=>new T.MeshPhysicalMaterial(o),bx=(p,w,h,d,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>add(p,new T.BoxGeometry(w,h,d),m,x,y,z,rx,ry,rz),rb=(p,w,h,d,m,x=0,y=0,z=0,r=.03,rx=0,ry=0,rz=0)=>add(p,new RB(w,h,d,2,Math.min(r,w*.45,h*.45,d*.45)),m,x,y,z,rx,ry,rz),cy=(p,a,b,h,m,x=0,y=0,z=0,rx=0,ry=0,rz=0,n=20)=>add(p,new T.CylinderGeometry(a,b,h,n),m,x,y,z,rx,ry,rz);
 export const Y0=12.8,LANE={A:.75,S:-.75},DECK=12.0;
+// Setelan cahaya. Bisa dicoba dari luar lewat alamat halaman (&g={"sun":9}) tanpa ngubah file.
+export const CH={sun:13.5,sk:1.3,env:.46,ex:1.3,lat:.08,r:2.4,rim:7,kabut:.012,bl:.42,rd:.52,rj:2.9,rk:3,...(()=>{try{return JSON.parse(new URLSearchParams(location.search).get('g')||'{}')}catch(e){return{}}})()};
+// Matahari cuma nerangin penuh di sekitar tokoh. Makin jauh, cahayanya jatuh per lajur lewat atap kaca, jadi latar lebih redup dan tokohnya kepisah.
+// Titik terangnya dititip di lampu nomor 0 (posisi = tokoh, distance = jari-jari, decay = seredup apa lajur gelapnya).
+{const k='lights_fragment_begin',a='getDirectionalLightInfo( directionalLight, directLight );';if(!T.ShaderChunk[k].includes('ukLajur'))T.ShaderChunk[k]=T.ShaderChunk[k].replace(a,a+`
+  #if ( NUM_POINT_LIGHTS > 3 ) && ( UNROLLED_LOOP_INDEX != 1 )
+  if( pointLights[ 0 ].distance > 0.0 ){ mat3 ukR = transpose( mat3( viewMatrix ) ); vec3 ukP = cameraPosition - ukR * vViewPosition, ukS = ukR * directionalLights[ 0 ].direction; float ukLajur = ( ukP.x + .35 * ukP.z - ukP.y * ( ukS.x + .35 * ukS.z ) / max( ukS.y, .2 ) ) * 1.256637; ukLajur = smoothstep( .42, .92, .5 + .58 * cos( ukLajur ) - .10 * cos( 3. * ukLajur ) ); float ukJ = smoothstep( pointLights[ 0 ].distance, pointLights[ 0 ].distance * 2.6, length( vViewPosition + pointLights[ 0 ].position ) );
+  #if UNROLLED_LOOP_INDEX == 0
+   directLight.color *= mix( 1., mix( pointLights[ 0 ].decay, 1., ukLajur ), ukJ );
+  #else
+   directLight.color *= 1. - .75 * ukJ;
+  #endif
+  }
+  #endif`)}
 export async function resto(o={}){
  const J=await(await fetch('../film-ep2/jalur.json')).json(),SUN=V(.42,.50,.76).normalize();
- const s=new T.Scene(),cam=new T.PerspectiveCamera(45,E.W/E.H,.04,3000);s.environment=E.envFrom('#9cc0e2','#efe0c6','#7d5a3e',SUN,'#ffe0aa');s.environmentIntensity=.42;s.fog=new T.Fog('#dcc7a4',26,270);
- const sun=E.light(s,'#ffe9cf',7.6,9,4096,46),sk=E.light(s,'#a9c4e6',.55,9,1024,46);sky(s,SUN,{top:[.16,.36,.66],mid:[.78,.82,.82],glow:[1.0,.74,.44]});
+ const s=new T.Scene(),cam=new T.PerspectiveCamera(45,E.W/E.H,.04,3000);s.environment=E.envFrom('#9cc0e2','#efe0c6','#7d5a3e',SUN,'#ffe0aa');s.environmentIntensity=CH.env;s.fog=new T.Fog('#dcc7a4',26,270);
+ const fokus=new T.PointLight('#000',0,CH.r,CH.lat);s.add(fokus);const sun=E.light(s,'#ffe3bd',CH.sun,9,4096,46),sk=E.light(s,'#a9c4e6',CH.sk,9,1024,46),rim=new T.DirectionalLight('#fff0d8',CH.rim);s.add(rim,rim.target);sky(s,SUN,{top:[.16,.36,.66],mid:[.78,.82,.82],glow:[1.0,.74,.44]});
  // ---- jalur ----
  const R=J.rel,n=R.length,ls=J.loop_s,SH=-3.2,zOf=q=>SH*ss(ls[0]+4,ls[0]+30,q);
  const at=(q,lane=0)=>{const i=clamp(q/R[n-1][0]*(n-1),0,n-1.001),k=Math.floor(i),f=i-k,a=R[k],b=R[k+1],be=lerp(a[3],b[3],f);const p=V(lerp(a[1],b[1],f),Y0+lerp(a[2],b[2],f),lane+zOf(q)),t=V(Math.cos(be),Math.sin(be),(zOf(q+.05)-zOf(q-.05))/.1).normalize(),u=V(-Math.sin(be),Math.cos(be),0).normalize(),z=V().crossVectors(t,u).normalize();u.crossVectors(z,t);return{p,t,u,z,be}};
@@ -113,5 +127,5 @@ export async function resto(o={}){
  const PL=[...Array(3)].map(()=>{const l=new T.PointLight('#ffc98a',0,9,1.6);s.add(l);return l});
  // debu di cahaya
  {const r=rng(5),g=new T.InstancedMesh(new T.SphereGeometry(1,6,5),new T.MeshBasicMaterial({color:'#ffe9c4',transparent:true,opacity:.35}),700),M=new T.Matrix4();for(let i=0;i<700;i++){const k=.004+.007*r();M.makeScale(k,k,k);M.setPosition(-9+104*r(),.4+15*r(),-12+23*r());g.setMatrixAt(i,M)}g.frustumCulled=false;s.add(g)}
- const SUNB=V(-SUN.x,SUN.y,SUN.z);const shotOf=(up,o={})=>({scene:s,cam,sun,sky:sk,sunDir:o.sd?new T.Vector3(...o.sd).normalize():o.balik?SUNB:SUN,ex:o.ex??1.16,flare:o.flare??.35,sunSoft:.022,shutter:o.sh??.012,update:t=>{uT.value=t;E.G.bl.value=.42;E.mB.uniforms.th.value.set(3.8,6);/* pendar cuma buat lampu, api, percikan. Barang putih kena matahari jangan ikut nyala */const b=o.box||6,c=sun.shadow.camera;c.left=c.bottom=-b;c.right=c.top=b;c.updateProjectionMatrix();const q=sk.shadow.camera;q.left=q.bottom=-b;q.right=q.top=b;q.updateProjectionMatrix();return up(t)}});
+ const SUNB=V(-SUN.x,SUN.y,SUN.z);const shotOf=(up,o={})=>({scene:s,cam,sun,sky:sk,sunDir:o.sd?new T.Vector3(...o.sd).normalize():o.balik?SUNB:SUN,ex:(o.ex??1.16)*CH.ex/1.16,flare:o.flare??.35,kabut:o.kabut??CH.kabut,redup:new T.Vector3(o.rj??CH.rj,CH.rk,o.rd??CH.rd),sunSoft:.022,shutter:o.sh??.012,update:t=>{uT.value=t;E.G.bl.value=CH.bl;E.mB.uniforms.th.value.set(3.8,6);/* pendar cuma buat lampu, api, percikan. Barang putih kena matahari jangan ikut nyala */const b=o.box||6,c=sun.shadow.camera;c.left=c.bottom=-b;c.right=c.top=b;c.updateProjectionMatrix();const q=sk.shadow.camera;q.left=q.bottom=-b;q.right=q.top=b;q.updateProjectionMatrix();const C=up(t),H=C.hero||C.sh||C.look,d=H.clone().sub(C.pos).setY(0).normalize();fokus.position.copy(H);fokus.distance=o.kabut===0?0:CH.r;rim.target.position.copy(H);rim.position.copy(H).addScaledVector(d,16).add(V(-d.z*9*(o.rs||1),11,d.x*9*(o.rs||1)));rim.intensity=o.rim??CH.rim;return C}});
  return{kaki,J,s,cam,sun,sk,SUN,at,atEnd,waktu,tOf,KA,KS,lain,mangkuk,soupM,jepit,meja,kursi,bangku,plate,food,dp,lever,PL,shotOf,brass,wood,green,iron,railM,RS,HS,LT,prof,SH,zOf,clM,pl,bowlT}}
