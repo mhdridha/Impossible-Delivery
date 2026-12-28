@@ -10,9 +10,9 @@ export async function dunia(){
  // ---- pengunjung: enam orang, dua pose duduk masing-masing, disalin ----
  const FS=[[.13,0,.40,.12],[-.13,0,.40,-.12]],KN=[[.12,.7,1],[-.12,.7,1]],duduk=(h,p)=>({hip:[0,.56,0],feet:FS,knee:KN,...p});
  const P2=[i=>duduk(0,{lean:.10,face:'grin',hands:[[.22,.86,.42],[-.20,1.12,.34]],grip:['relax','pinch'],nod:.08}),i=>duduk(0,{lean:-.06,face:['laugh','shock','laugh','eek','laugh','shock'][i],hands:[[.42,1.22,.30],[-.26,.86,.40]],grip:['open','relax'],turn:.5,nod:-.22,fx:{gy:-.4}})];
- const PR=[];for(let i=0;i<6;i++)for(let k=0;k<2;k++){const c=tamu(s,i);c.pose(P2[k](i));PR.push(c)}people(PR);for(const c of PR){s.remove(c.g)}
- const R=rng(17),TB=[],room=grp(s);
- const orang=(p,x,z,ry,i,y=0)=>{const c=PR[i%12].g.clone(true);c.position.set(x,y,z);c.rotation.set(0,ry,0);c.visible=true;p.add(c);return c};
+ const PR=[];for(let i=0;i<6;i++)for(let k=0;k<2;k++){const c=tamu(s,i);c.pose(P2[k](i));c.hd.name='kepala';PR.push(c)}people(PR);for(const c of PR){s.remove(c.g)}
+ const R=rng(17),TB=[],room=grp(s),ORG=[];
+ const orang=(p,x,z,ry,i,y=0)=>{const c=PR[i%12].g.clone(true);c.position.set(x,y,z);c.rotation.set(0,ry,0);c.visible=true;p.add(c);const hd=c.getObjectByName('kepala');ORG.push({c,hd,q:hd.quaternion.clone(),y,ry,i:ORG.length,k:i%12,p});return c};
  const set=(x,z,i,y=0,n=2)=>{const g=grp(room,x,y,z);meja(g,0,0,i,{n,a:.3*i});for(let k=0;k<n;k++){const a=k*Math.PI*2/n+.3*i+.25,r=.98,X=Math.cos(a)*r,Z=Math.sin(a)*r,ry=Math.atan2(-X,-Z);kursi(g,X,Z,ry);orang(g,X-Math.sin(ry)*.02,Z-Math.cos(ry)*.02,ry,Math.floor(R()*12))}TB.push(g);return g};
  for(let x=7,i=0;x<89;x+=3.35,i++){for(const z of[4.3,7.6,10.6]){if((x>84&&z<6))continue;set(x+(R()-.5)*.8+(z===7.6?1.6:0),z+(R()-.5)*.4,i*3+z|0,0,2+(i%3===0?1:0))}if(x<41||x>57||1)set(x+(R()-.5)*.8,-9.6+(R()-.5)*.5,i*5+1,0,2);set(x+.8,-13.8,i*7+2,4.74,2)}
  for(let x=9;x<27;x+=3.4)set(x,-5.2,Math.round(x),0,2);set(94.6,-6.6,3);set(94.4,.6,5);set(95.2,-3.4,8);
@@ -51,4 +51,4 @@ export async function dunia(){
  const lampu=(L=[])=>PL.forEach((l,i)=>{const v=L[i];l.intensity=v?v[3]*.5:0;if(v){l.position.set(v[0],v[1],v[2]);l.color.set(v[4]||'#ffc98a');l.distance=v[5]||7}});
  const bersih=()=>{cast.forEach(c=>c.g.visible=false);props.forEach(o=>o.visible=false);lain.forEach(o=>o.visible=false);KA.g.visible=KS.g.visible=true;KA.M.g.visible=KS.M.g.visible=true;tetes.set();api.set();asap();lampu();A.trainee.visible=true;A.waiter.visible=false;HF.pose({});HF.g.visible=true;btn.userData.b.position.y=.070;w.lever.userData.a.rotation.z=0;extra.forEach(e=>e.visible=false)};const extra=[];
  const dekat=(p,r=24,k=1.7,L=[])=>{for(const g of TB){const q=g.position,d=Math.hypot(q.x-p.x,(q.y-p.y)*.5,q.z-p.z),lt=Math.abs(p.y-q.y-1)<1.6;g.visible=d<r&&!(lt&&Math.hypot(q.x-p.x,q.z-p.z)<k)&&!L.some(b=>q.x>b[0]&&q.x<b[1]&&q.z>b[2]&&q.z<b[3]&&q.y<3)}};
- return{...w,A,B,N,C,K,HF,TB,mn,mnR,tutup,sendok,ladle,clampP,steak,pin,pel,kuah,tetes,api,asap,pn,pnG,put,hold,lampu,bersih,dekat,extra,btn,c9,PR,orang,mix,panah}}
+ return{...w,A,B,N,C,K,HF,TB,mn,mnR,tutup,sendok,ladle,clampP,steak,pin,pel,kuah,tetes,api,asap,pn,pnG,put,hold,lampu,bersih,dekat,extra,btn,c9,PR,orang,mix,panah,ORG}}

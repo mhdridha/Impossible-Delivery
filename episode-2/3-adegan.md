@@ -62,3 +62,7 @@ Topik: Sains (gerak)
 
 ## Cara bikin ulang
 `FILM=../film-ep2/papan node film/shoot3.cjs 8 .6 out/papan "a:0;b:0;..."` lalu `python film-ep2/animatik.py out/papan suara.mp3 hasil.mp4 lembar.jpg`
+
+
+## Setelah digerakin (28 Desember 2026)
+Jadi 40 adegan: empat yang kepanjangan dipecah (tiga di bagian lingkaran, rem, kopi, mangkuk dijepit). Adegan 18 (senior nunduk) sekarang mulai dari depan mukanya, terus kamera muter ke belakang. Kaki rangka lingkaran dipindah ke luar jalur, tadinya nembus rel. Tulisan gak nutupin mangkuk lagi di bagian penjelasan.

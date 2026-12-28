@@ -1,4 +1,4 @@
-# Status (26 Desember 2026)
+# Status (28 Desember 2026)
 
 ## Episode 1: selesai, tinggal upload
 - Video final: `episode-1/video-final.mp4`, 1080 x 1920, 60,6 detik.
@@ -20,4 +20,20 @@
 - Naskah di Claude Docs "Naskah Impossible Deliveries" masih versi lama. Yang benar ada di `catatan/6-episode-1.md`.
 
 ## Episode 2
-Sup digantung di roller coaster, topik sains. Naskah dikunci, suara selesai (64,2 detik, `film/suara-ep2/`). Gambar kasar 36 adegan selesai, daftarnya di `episode-2/3-adegan.md`, kodenya di `film-ep2/` (resto = tempat, tokoh = pemain, dunia = gabungan, papan = adegan, mobil = contoh kopi, jalur = gerak dari hitungan). Nunggu OK user, terus satu putaran review GPT. Belum ada animasi atau render.
+Sup digantung di roller coaster, topik sains. Naskah dikunci, suara selesai (64,2 detik, `film/suara-ep2/`).
+
+**Versi bergerak kasar selesai, 64,2 detik, udah dikirim ke user. Nunggu OK dia.** User minta jalan tanpa nunggu review gambar dari GPT (28 Desember).
+
+Kode di `film-ep2/`:
+- `gerak.js` = semua 40 adegan bergerak (kamera, tokoh, kereta). Waktu tiap adegan di `waktu.json`, gerak mulut di `mulut.json`.
+- `cair.js` = kuah dan kopi beneran cair. `barang.js` = mangkuk dibelah, yo-yo, meja kecil. `resto`, `tokoh`, `dunia`, `mobil`, `jalur` = tempat, pemain, dan jalur dari hitungan.
+- Render: `bash alat/render_kasar.sh ../film-ep2/gerak out/k1 3 .36 2 30 [adegan,adegan]`. Gabung: `python3 film-ep2/rakit.py out/k1 suara.mp3 hasil.mp4 720`.
+- Biji: foldernya `/srv/pelabuhan/ep2`. Jatah memorinya 6 GB, jadi paling banyak 3 proses. 5 proses langsung mati semua. Di sini lebih cepat tanpa `cepat.env`.
+
+Yang masih lemah:
+- Belum ada lagu dan efek suara.
+- Gambar masih pecah karena ukuran render kecil.
+- Loncatan kuah dilebihin dari hitungan biar kelihatan kartun. Mangkuk gantungnya pas hitungan.
+- Pemandangan luar mobil (adegan kopi) masih polos.
+
+Habis OK: efek + lagu Epidemic, tes 10 gambar di L4 buat hitung waktu dan biaya, baru render final. Soal Colab ditunda user, tanya lagi pas mau render final.
