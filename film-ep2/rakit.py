@@ -1,9 +1,8 @@
 # gambar bergerak + tulisan + suara = satu video utuh. python film-ep2/rakit.py out/k1 suara.mp3 hasil.mp4 [lebar]
 import cv2,json,sys,subprocess,re,os,numpy as np
 from PIL import Image,ImageDraw,ImageFont
-sys.path.insert(0,'film');import grade
 D,A,O=sys.argv[1:4];W=int(sys.argv[4]) if len(sys.argv)>4 else 720;H=W*16//9;Z=W/720;FPS=30
-K=json.load(open('film/suara-ep2/kata.json'));T=sorted(((a,b,n) for n,(a,b) in json.load(open('film-ep2/waktu.json')).items()));G=grade.make(1.04,.02)
+K=json.load(open('film/suara-ep2/kata.json'));T=sorted(((a,b,n) for n,(a,b) in json.load(open('film-ep2/waktu.json')).items()))
 dur=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',A],capture_output=True,text=True).stdout);N=int(dur*FPS)
 def berkas(n):
     t=n/FPS
@@ -25,7 +24,7 @@ POP=[.82,1.07,1.0];P=[[cap(c[2],k) for k in POP] for c in C]
 p=subprocess.Popen(['ffmpeg','-nostdin','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',A,'-c:v','libx264','-crf','20','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',O],stdin=subprocess.PIPE)
 c=0;y=int(860*Z)
 for n,b in enumerate(F):
-    t=n/FPS;f=G(cv2.resize(cv2.imread(b),(W,H),interpolation=cv2.INTER_AREA))
+    t=n/FPS;f=cv2.resize(cv2.imread(b),(W,H),interpolation=cv2.INTER_AREA)
     while c<len(C)-1 and t>=C[c+1][0]-.03:c+=1
     a,e,_=C[c]
     if a-.03<=t<e:

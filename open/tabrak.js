@@ -1,0 +1,17 @@
+// Biar lengan gak masuk ke badan atau kepala. Bentuk badan (termasuk baju, celemek, dasi, pin) dan kepala (termasuk helm, topi) dipetakan sekali,
+// terus tiap pose: tangan didorong keluar, siku dicariin arah yang bebas, sisanya lengannya melengkung sedikit.
+import * as T from 'three';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),v=new T.Vector3(),a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),TAU=Math.PI*2;
+const tiapTitik=(root,lewat,f)=>{root.updateWorldMatrix(true,true);const inv=root.matrixWorld.clone().invert(),M=new T.Matrix4();const jalan=o=>{if(lewat.includes(o)||!o.visible)return;if(o.isMesh&&o.geometry?.attributes.position&&!o.material.transparent){const P=o.geometry.attributes.position,I=o.geometry.index,n=I?I.count:P.count;M.multiplyMatrices(inv,o.matrixWorld);const q=(k,t)=>t.fromBufferAttribute(P,I?I.getX(k):k).applyMatrix4(M);for(let k=0;k<n;k+=3){q(k,a);q(k+1,b);q(k+2,c);const L=Math.max(a.distanceTo(b),b.distanceTo(c),c.distanceTo(a)),N=clamp(Math.ceil(L/.012),1,10);for(let i=0;i<=N;i++)for(let j=0;j<=N-i;j++){v.set(0,0,0).addScaledVector(a,i/N).addScaledVector(b,j/N).addScaledVector(c,1-(i+j)/N);f(v)}}}o.children.forEach(jalan)};jalan(root)};
+const isi=(R,NA,NB)=>{for(let y=0;y<NB;y++){const r=R.subarray(y*NA,(y+1)*NA);if(!r.some(x=>x>0))continue;const k=Float32Array.from(r);for(let i=0;i<NA;i++)if(!(k[i]>0))for(let d=1;d<NA;d++){const p=k[(i+d)%NA],q=k[(i-d+NA)%NA];if(p>0||q>0){r[i]=Math.max(p,q);break}}}};
+// badan: jari-jari per tinggi dan arah
+export function petaBadan(root,lewat=[]){const NA=60,DY=.014,Y0=-.75,NY=130,R=new Float32Array(NA*NY);tiapTitik(root,lewat,p=>{const y=Math.round((p.y-Y0)/DY),i=(Math.round((Math.atan2(p.x,p.z)/TAU+1)*NA))%NA;if(y>=0&&y<NY)R[y*NA+i]=Math.max(R[y*NA+i],Math.hypot(p.x,p.z))});isi(R,NA,NY);
+ const at=(y,t)=>{const f=clamp((y-Y0)/DY,0,NY-1.001),g=((t/TAU+2)*NA)%NA,j=f|0,i=g|0,u=f-j,w=g-i,A=(J,I)=>R[J*NA+I%NA];return(A(j,i)*(1-w)+A(j,i+1)*w)*(1-u)+(A(j+1,i)*(1-w)+A(j+1,i+1)*w)*u};
+ return{jarak(p,n){const r=Math.hypot(p.x,p.z)||1e-5,t=Math.atan2(p.x,p.z),q=at(p.y,t);if(q<=0){n.set(0,1,0);return .5}const dy=clamp((at(p.y+.03,t)-at(p.y-.03,t))/.06,-3,3),k=1/Math.sqrt(1+dy*dy);n.set(p.x/r*k,-dy*k,p.z/r*k);return(r-q)*k}}}
+// kepala: jari-jari per arah dari titik tengahnya
+export function petaKepala(root,lewat=[]){const NA=48,NB=26,R=new Float32Array(NA*NB),C=new T.Vector3(0,.04,0);tiapTitik(root,lewat,p=>{const x=p.x-C.x,y=p.y-C.y,z=p.z-C.z,r=Math.hypot(x,y,z)||1e-5,j=clamp(Math.round(Math.acos(clamp(y/r,-1,1))/Math.PI*(NB-1)),0,NB-1),i=Math.round((Math.atan2(x,z)/TAU+1)*NA)%NA;R[j*NA+i]=Math.max(R[j*NA+i],r)});isi(R,NA,NB);
+ return{jarak(p,n){n.copy(p).sub(C);const r=n.length()||1e-5;n.multiplyScalar(1/r);const f=clamp(Math.acos(clamp(n.y,-1,1))/Math.PI*(NB-1),0,NB-1.001),g=((Math.atan2(n.x,n.z)/TAU+2)*NA)%NA,j=f|0,i=g|0,u=f-j,w=g-i,A=(J,I)=>R[J*NA+I%NA];return r-((A(j,i)*(1-w)+A(j,i+1)*w)*(1-u)+(A(j+1,i)*(1-w)+A(j+1,i+1)*w)*u)}}}
+export class Tabrak{constructor(){this.L=[]}add(peta,mtx,k=1){this.L.push({peta,mtx,k,m:new T.Matrix4(),i:new T.Matrix4()});return this}
+ siap(){for(const q of this.L){q.m.copy(q.mtx());q.i.copy(q.m).invert();q.s=q.m.getMaxScaleOnAxis()}}
+ // dorongan total buat titik p berjari-jari r; o diisi arah x jauh
+ dorong(p,r,o){let D=0;o.set(0,0,0);for(const q of this.L){const l=new T.Vector3().copy(p).applyMatrix4(q.i),n=new T.Vector3(),d=(r-q.peta.jarak(l,n)*q.s)*q.k;if(d>D){D=d;o.copy(n.transformDirection(q.m)).multiplyScalar(d)}}return D}}
